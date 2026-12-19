@@ -1,7 +1,7 @@
 description: OOI Data Intake Catalog. This effort is part of the University of Washington,
   Regional Cabled Array Value Add Project.
 metadata:
-  last_updated: '2026-12-18T16:38:12.108696'
+  last_updated: '2026-12-19T15:43:03.925669'
   owner: University of Washington, Regional Cabled Array
   version: 0.1.0
 name: OOI Data Streams Catalog
@@ -2207,16 +2207,17 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/CE04OSPS-SF01B-2A-CTDPFA107-streamed-ctdpf_sbe43_sample
-    description: Data produced by Stream Engine version 1.20.20 for CE04OSPS-SF01B-2A-CTDPFA107-streamed-ctdpf_sbe43_sample
+    description: Data produced by Stream Engine version 1.20.23 for CE04OSPS-SF01B-2A-CTDPFA107-streamed-ctdpf_sbe43_sample
     driver: zarr
     metadata:
       data_products:
-      - comment: Dissolved Oxygen (DO) Concentration from the Fast Response (Fastrep)
+      - _FillValue: AAAAAAAA+H8=
+        comment: Dissolved Oxygen (DO) Concentration from the Fast Response (Fastrep)
           DO Instrument is a measure of the concentration of gaseous oxygen mixed
           in seawater. This Instrument measures dissolved oxygen concentrations on
           shallow coastal profilers through rapid oxygen gradients. This data product
           is corrected for salinity, temperature, and depth from a collocated CTD.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: DOCONCF_L2
         instrument: CE04OSPS-SF01B-2A-DOFSTA107
         long_name: Dissolved Oxygen - Pressure Temp Sal Corrected (CTD)
@@ -2225,33 +2226,36 @@ sources:
         standard_name: moles_of_oxygen_per_unit_mass_in_sea_water
         stream: do_fast_sample
         units: umol kg-1
-      - alternate_parameter_name: density
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: density
         ancillary_variables: sea_water_pressure sea_water_practical_salinity sea_water_temperature
         comment: Seawater Density is defined as mass per unit volume and is calculated
           from the conductivity, temperature and depth of a seawater sample using
           the TEOS-10 equation.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: DENSITY_L2
         long_name: Seawater Density
         precision: 3
         reference_designator: sea_water_density
         standard_name: sea_water_density
         units: kg m-3
-      - alternate_parameter_name: seawater_conductivity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_conductivity
         ancillary_variables: seawater_conductivity_qartod_results seawater_conductivity_qartod_executed
           sea_water_pressure sea_water_temperature conductivity
         comment: Seawater conductivity refers to the ability of seawater to conduct
           electricity. The presence of ions in the seawater, such as salt, increases
           the electrical conducting ability of seawater. As such, conductivity can
           be used as a proxy for determining the quantity of salt in a sample of seawater.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CONDWAT_L1
         long_name: Seawater Conductivity
         precision: 6
         reference_designator: sea_water_electrical_conductivity
         standard_name: sea_water_electrical_conductivity
         units: S m-1
-      - alternate_parameter_name: practical_salinity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: practical_salinity
         ancillary_variables: practical_salinity_qartod_results practical_salinity_qartod_executed
           sea_water_pressure sea_water_electrical_conductivity sea_water_temperature
         comment: Salinity is generally defined as the concentration of dissolved salt
@@ -2259,14 +2263,15 @@ sources:
           quantity calculated from the conductivity of seawater and adjusted for temperature
           and pressure. It is approximately equivalent to Absolute Salinity (the mass
           fraction of dissolved salt in seawater) but they are not interchangeable.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRACSAL_L2
         long_name: Practical Salinity
         precision: 4
         reference_designator: sea_water_practical_salinity
         standard_name: sea_water_practical_salinity
         units: '1'
-      - alternate_parameter_name: seawater_pressure
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_pressure
         ancillary_variables: seawater_pressure_qartod_results seawater_pressure_qartod_executed
           pressure pressure_temp
         comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
@@ -2274,25 +2279,27 @@ sources:
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: sea_water_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - alternate_parameter_name: seawater_temperature
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_temperature
         ancillary_variables: seawater_temperature_qartod_results seawater_temperature_qartod_executed
           temperature
         comment: Seawater temperature near the sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: TEMPWAT_L1
         long_name: Seawater Temperature
         precision: 4
         reference_designator: sea_water_temperature
         standard_name: sea_water_temperature
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -2402,11 +2409,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/CE04OSPS-SF01B-3A-FLORTD104-streamed-flort_d_data_record
-    description: Data produced by Stream Engine version 1.20.20 for CE04OSPS-SF01B-3A-FLORTD104-streamed-flort_d_data_record
+    description: Data produced by Stream Engine version 1.20.23 for CE04OSPS-SF01B-3A-FLORTD104-streamed-flort_d_data_record
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: fluorometric_cdom_qartod_results fluorometric_cdom_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: fluorometric_cdom_qartod_results fluorometric_cdom_qartod_executed
           raw_signal_cdom
         comment: Fluorometric CDOM Concentration is a measure of how much light has
           been re-emitted (fluoresced) from colored organic compounds found in the
@@ -2416,13 +2424,14 @@ sources:
           from the decomposition of animals. It accounts for the tea-like color in
           seawater. CDOM is not particulate, but seawater can contain both CDOM and
           turbidity.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CDOMFLO_L1
         long_name: CDOM Concentration
         precision: 6
         reference_designator: fluorometric_cdom
         units: ppb
-      - ancillary_variables: fluorometric_chlorophyll_a_qartod_results fluorometric_chlorophyll_a_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: fluorometric_chlorophyll_a_qartod_results fluorometric_chlorophyll_a_qartod_executed
           raw_signal_chl
         comment: Fluorometric Chlorophyll-a Concentration is an estimate of phytoplankton
           biomass using fluorescence. The fluorometer emits light at a specific wavelength
@@ -2431,45 +2440,50 @@ sources:
           concentration in the surrounding seawater can be estimated. Chlorophyll-a
           concentrations can be used as a proxy for phytoplankton biomass as it is
           a dominant photosynthetic pigment.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CHLAFLO_L1
         long_name: Chlorophyll-a Concentration
         precision: 6
         reference_designator: fluorometric_chlorophyll_a
         standard_name: mass_concentration_of_chlorophyll_a_in_sea_water
         units: ug L-1
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: optical_backscatter_qartod_results optical_backscatter_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: optical_backscatter_qartod_results optical_backscatter_qartod_executed
           total_volume_scattering_coefficient sea_water_temperature sea_water_practical_salinity
         comment: Optical Backscatter (Red Wavelengths) is a measure of the amount
           of red light (630-740 nm wavelengths) scattered in the backward direction
           due to suspended matter within seawater, providing a proxy for turbidity
           and suspended solids.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: FLUBSCT_L2
         long_name: Optical Backscatter
         precision: 4
         reference_designator: optical_backscatter
         standard_name: volume_backwards_scattering_coefficient_of_radiative_flux_in_sea_water
         units: m-1
-      - alternate_parameter_name: ctdpf_sbe43_sample-practical_salinity
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_sbe43_sample-practical_salinity
+        ancillary_variables: ctdpf_sbe43_sample-practical_salinity_qartod_results
+          ctdpf_sbe43_sample-practical_salinity_qartod_executed
         comment: Salinity is generally defined as the concentration of dissolved salt
           in a parcel of seawater. Practical Salinity is a more specific unitless
           quantity calculated from the conductivity of seawater and adjusted for temperature
           and pressure. It is approximately equivalent to Absolute Salinity (the mass
           fraction of dissolved salt in seawater) but they are not interchangeable.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRACSAL_L2
         instrument: CE04OSPS-SF01B-2A-CTDPFA107
         long_name: Practical Salinity
@@ -2478,9 +2492,12 @@ sources:
         standard_name: sea_water_practical_salinity
         stream: ctdpf_sbe43_sample
         units: '1'
-      - alternate_parameter_name: ctdpf_sbe43_sample-seawater_temperature
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_sbe43_sample-seawater_temperature
+        ancillary_variables: ctdpf_sbe43_sample-seawater_temperature_qartod_results
+          ctdpf_sbe43_sample-seawater_temperature_qartod_executed
         comment: Seawater temperature near the sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: TEMPWAT_L1
         instrument: CE04OSPS-SF01B-2A-CTDPFA107
         long_name: Seawater Temperature
@@ -2489,17 +2506,20 @@ sources:
         standard_name: sea_water_temperature
         stream: ctdpf_sbe43_sample
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: raw_signal_beta
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: total_volume_scattering_coefficient_qartod_results total_volume_scattering_coefficient_qartod_executed
+          raw_signal_beta
         comment: Total Volume Scattering Coefficient values represent the volume scattering
           from particles and the molecular scattering from water at a given wavelength
           of light and the default angle of 117 degrees for the ECO meter.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: FLUBSCT_L1
         long_name: Total Volume Scattering Coefficient
         precision: 6
@@ -2617,45 +2637,49 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/CE04OSPS-SF01B-3C-PARADA102-streamed-parad_sa_sample
-    description: Data produced by Stream Engine version 1.20.20 for CE04OSPS-SF01B-3C-PARADA102-streamed-parad_sa_sample
+    description: Data produced by Stream Engine version 1.20.23 for CE04OSPS-SF01B-3C-PARADA102-streamed-parad_sa_sample
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: par_counts_output_qartod_results par_counts_output_qartod_executed
+      - _FillValue: AAAAAITXl8E=
+        ancillary_variables: par_counts_output_qartod_results par_counts_output_qartod_executed
           par
         comment: Photosynthetically Active Radiation (PAR) is the measure of the density
           of photons per unit area that are in the spectral range of light (400-700
           nanometers) that primary producers use for photosynthesis.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: OPTPARW_L1
         long_name: Photosynthetically Active Radiation
         precision: 4
         reference_designator: par_counts_output
         standard_name: downwelling_photosynthetic_photon_flux_in_sea_water
         units: umol photons m-2 s-1
-      - comment: Photosynthetically Active Radiation (PAR) is the measure of the density
+      - _FillValue: AAAAAITXl8E=
+        comment: Photosynthetically Active Radiation (PAR) is the measure of the density
           of photons per unit area that are in the spectral range of light (400-700
           nanometers) that primary producers use for photosynthesis.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: OPTPARW_L1
         long_name: Measured Photosynthetically Active Radiation
         precision: 4
         reference_designator: par_measured
         standard_name: downwelling_photosynthetic_photon_flux_in_sea_water
         units: umol photons m-2 s-1
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -3754,11 +3778,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-PC01A-4A-CTDPFA103-streamed-ctdpf_optode_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS01SBPS-PC01A-4A-CTDPFA103-streamed-ctdpf_optode_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-PC01A-4A-CTDPFA103-streamed-ctdpf_optode_sample
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: oxygen
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: oxygen
         comment: Dissolved Oxygen (DO) concentration from the Stable Response DO Instrument
           is a measure of the concentration of gaseous oxygen mixed in seawater. This
           instrument is connected through a CTD. This data product is corrected internally
@@ -3770,7 +3795,8 @@ sources:
         reference_designator: ctd_tc_oxygen
         standard_name: mole_concentration_of_dissolved_molecular_oxygen_in_sea_water
         units: umol L-1
-      - ancillary_variables: dissolved_oxygen_qartod_results dissolved_oxygen_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: dissolved_oxygen_qartod_results dissolved_oxygen_qartod_executed
           ctd_tc_oxygen sea_water_practical_salinity sea_water_pressure sea_water_temperature
         comment: Dissolved Oxygen (DO) concentration from the Stable Response DO Instrument
           is a measure of the concentration of gaseous oxygen mixed in seawater. This
@@ -3782,7 +3808,8 @@ sources:
         reference_designator: dissolved_oxygen
         standard_name: moles_of_oxygen_per_unit_mass_in_sea_water
         units: umol kg-1
-      - alternate_parameter_name: density
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: density
         ancillary_variables: sea_water_pressure sea_water_practical_salinity sea_water_temperature
         comment: Seawater Density is defined as mass per unit volume and is calculated
           from the conductivity, temperature and depth of a seawater sample using
@@ -3794,7 +3821,8 @@ sources:
         reference_designator: sea_water_density
         standard_name: sea_water_density
         units: kg m-3
-      - alternate_parameter_name: seawater_conductivity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_conductivity
         ancillary_variables: seawater_conductivity_qartod_results seawater_conductivity_qartod_executed
           sea_water_pressure sea_water_temperature conductivity
         comment: Seawater conductivity refers to the ability of seawater to conduct
@@ -3808,7 +3836,8 @@ sources:
         reference_designator: sea_water_electrical_conductivity
         standard_name: sea_water_electrical_conductivity
         units: S m-1
-      - alternate_parameter_name: practical_salinity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: practical_salinity
         ancillary_variables: practical_salinity_qartod_results practical_salinity_qartod_executed
           sea_water_pressure sea_water_electrical_conductivity sea_water_temperature
         comment: Salinity is generally defined as the concentration of dissolved salt
@@ -3823,7 +3852,8 @@ sources:
         reference_designator: sea_water_practical_salinity
         standard_name: sea_water_practical_salinity
         units: '1'
-      - alternate_parameter_name: seawater_pressure
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_pressure
         ancillary_variables: seawater_pressure_qartod_results seawater_pressure_qartod_executed
           pressure pressure_temp
         comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
@@ -3838,7 +3868,8 @@ sources:
         reference_designator: sea_water_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - alternate_parameter_name: seawater_temperature
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_temperature
         ancillary_variables: seawater_temperature_qartod_results seawater_temperature_qartod_executed
           temperature
         comment: Seawater temperature near the sensor.
@@ -3849,7 +3880,8 @@ sources:
         reference_designator: sea_water_temperature
         standard_name: sea_water_temperature
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4062,11 +4094,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-PC01A-4C-FLORDD103-streamed-flort_d_data_record
-    description: Data produced by Stream Engine version 1.20.22 for RS01SBPS-PC01A-4C-FLORDD103-streamed-flort_d_data_record
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-PC01A-4C-FLORDD103-streamed-flort_d_data_record
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: fluorometric_cdom_qartod_results fluorometric_cdom_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: fluorometric_cdom_qartod_results fluorometric_cdom_qartod_executed
           raw_signal_cdom
         comment: Fluorometric CDOM Concentration is a measure of how much light has
           been re-emitted (fluoresced) from colored organic compounds found in the
@@ -4076,13 +4109,14 @@ sources:
           from the decomposition of animals. It accounts for the tea-like color in
           seawater. CDOM is not particulate, but seawater can contain both CDOM and
           turbidity.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CDOMFLO_L1
         long_name: CDOM Concentration
         precision: 6
         reference_designator: fluorometric_cdom
         units: ppb
-      - ancillary_variables: fluorometric_chlorophyll_a_qartod_results fluorometric_chlorophyll_a_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: fluorometric_chlorophyll_a_qartod_results fluorometric_chlorophyll_a_qartod_executed
           raw_signal_chl
         comment: Fluorometric Chlorophyll-a Concentration is an estimate of phytoplankton
           biomass using fluorescence. The fluorometer emits light at a specific wavelength
@@ -4091,45 +4125,50 @@ sources:
           concentration in the surrounding seawater can be estimated. Chlorophyll-a
           concentrations can be used as a proxy for phytoplankton biomass as it is
           a dominant photosynthetic pigment.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CHLAFLO_L1
         long_name: Chlorophyll-a Concentration
         precision: 6
         reference_designator: fluorometric_chlorophyll_a
         standard_name: mass_concentration_of_chlorophyll_a_in_sea_water
         units: ug L-1
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: optical_backscatter_qartod_results optical_backscatter_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: optical_backscatter_qartod_results optical_backscatter_qartod_executed
           total_volume_scattering_coefficient sea_water_temperature sea_water_practical_salinity
         comment: Optical Backscatter (Red Wavelengths) is a measure of the amount
           of red light (630-740 nm wavelengths) scattered in the backward direction
           due to suspended matter within seawater, providing a proxy for turbidity
           and suspended solids.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: FLUBSCT_L2
         long_name: Optical Backscatter
         precision: 4
         reference_designator: optical_backscatter
         standard_name: volume_backwards_scattering_coefficient_of_radiative_flux_in_sea_water
         units: m-1
-      - alternate_parameter_name: ctdpf_optode_sample-practical_salinity
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_optode_sample-practical_salinity
+        ancillary_variables: ctdpf_optode_sample-practical_salinity_qartod_results
+          ctdpf_optode_sample-practical_salinity_qartod_executed
         comment: Salinity is generally defined as the concentration of dissolved salt
           in a parcel of seawater. Practical Salinity is a more specific unitless
           quantity calculated from the conductivity of seawater and adjusted for temperature
           and pressure. It is approximately equivalent to Absolute Salinity (the mass
           fraction of dissolved salt in seawater) but they are not interchangeable.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRACSAL_L2
         instrument: RS01SBPS-PC01A-4A-CTDPFA103
         long_name: Practical Salinity
@@ -4138,9 +4177,12 @@ sources:
         standard_name: sea_water_practical_salinity
         stream: ctdpf_optode_sample
         units: '1'
-      - alternate_parameter_name: ctdpf_optode_sample-seawater_temperature
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_optode_sample-seawater_temperature
+        ancillary_variables: ctdpf_optode_sample-seawater_temperature_qartod_results
+          ctdpf_optode_sample-seawater_temperature_qartod_executed
         comment: Seawater temperature near the sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: TEMPWAT_L1
         instrument: RS01SBPS-PC01A-4A-CTDPFA103
         long_name: Seawater Temperature
@@ -4149,17 +4191,20 @@ sources:
         standard_name: sea_water_temperature
         stream: ctdpf_optode_sample
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: raw_signal_beta
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: total_volume_scattering_coefficient_qartod_results total_volume_scattering_coefficient_qartod_executed
+          raw_signal_beta
         comment: Total Volume Scattering Coefficient values represent the volume scattering
           from particles and the molecular scattering from water at a given wavelength
           of light and the default angle of 117 degrees for the ECO meter.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: FLUBSCT_L1
         long_name: Total Volume Scattering Coefficient
         precision: 6
@@ -4182,16 +4227,17 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-2A-CTDPFA102-streamed-ctdpf_sbe43_sample
-    description: Data produced by Stream Engine version 1.20.20 for RS01SBPS-SF01A-2A-CTDPFA102-streamed-ctdpf_sbe43_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-2A-CTDPFA102-streamed-ctdpf_sbe43_sample
     driver: zarr
     metadata:
       data_products:
-      - comment: Dissolved Oxygen (DO) Concentration from the Fast Response (Fastrep)
+      - _FillValue: AAAAAAAA+H8=
+        comment: Dissolved Oxygen (DO) Concentration from the Fast Response (Fastrep)
           DO Instrument is a measure of the concentration of gaseous oxygen mixed
           in seawater. This Instrument measures dissolved oxygen concentrations on
           shallow coastal profilers through rapid oxygen gradients. This data product
           is corrected for salinity, temperature, and depth from a collocated CTD.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: DOCONCF_L2
         instrument: RS01SBPS-SF01A-2A-DOFSTA102
         long_name: Dissolved Oxygen - Pressure Temp Sal Corrected (CTD)
@@ -4200,33 +4246,36 @@ sources:
         standard_name: moles_of_oxygen_per_unit_mass_in_sea_water
         stream: do_fast_sample
         units: umol kg-1
-      - alternate_parameter_name: density
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: density
         ancillary_variables: sea_water_pressure sea_water_practical_salinity sea_water_temperature
         comment: Seawater Density is defined as mass per unit volume and is calculated
           from the conductivity, temperature and depth of a seawater sample using
           the TEOS-10 equation.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: DENSITY_L2
         long_name: Seawater Density
         precision: 3
         reference_designator: sea_water_density
         standard_name: sea_water_density
         units: kg m-3
-      - alternate_parameter_name: seawater_conductivity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_conductivity
         ancillary_variables: seawater_conductivity_qartod_results seawater_conductivity_qartod_executed
           sea_water_pressure sea_water_temperature conductivity
         comment: Seawater conductivity refers to the ability of seawater to conduct
           electricity. The presence of ions in the seawater, such as salt, increases
           the electrical conducting ability of seawater. As such, conductivity can
           be used as a proxy for determining the quantity of salt in a sample of seawater.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CONDWAT_L1
         long_name: Seawater Conductivity
         precision: 6
         reference_designator: sea_water_electrical_conductivity
         standard_name: sea_water_electrical_conductivity
         units: S m-1
-      - alternate_parameter_name: practical_salinity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: practical_salinity
         ancillary_variables: practical_salinity_qartod_results practical_salinity_qartod_executed
           sea_water_pressure sea_water_electrical_conductivity sea_water_temperature
         comment: Salinity is generally defined as the concentration of dissolved salt
@@ -4234,14 +4283,15 @@ sources:
           quantity calculated from the conductivity of seawater and adjusted for temperature
           and pressure. It is approximately equivalent to Absolute Salinity (the mass
           fraction of dissolved salt in seawater) but they are not interchangeable.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRACSAL_L2
         long_name: Practical Salinity
         precision: 4
         reference_designator: sea_water_practical_salinity
         standard_name: sea_water_practical_salinity
         units: '1'
-      - alternate_parameter_name: seawater_pressure
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_pressure
         ancillary_variables: seawater_pressure_qartod_results seawater_pressure_qartod_executed
           pressure pressure_temp
         comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
@@ -4249,25 +4299,27 @@ sources:
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: sea_water_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - alternate_parameter_name: seawater_temperature
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_temperature
         ancillary_variables: seawater_temperature_qartod_results seawater_temperature_qartod_executed
           temperature
         comment: Seawater temperature near the sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: TEMPWAT_L1
         long_name: Seawater Temperature
         precision: 4
         reference_designator: sea_water_temperature
         standard_name: sea_water_temperature
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4290,23 +4342,25 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-2D-PHSENA101-streamed-phsen_data_record
-    description: Data produced by Stream Engine version 1.20.20 for RS01SBPS-SF01A-2D-PHSENA101-streamed-phsen_data_record
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-2D-PHSENA101-streamed-phsen_data_record
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: ph_seawater_qartod_results ph_seawater_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: ph_seawater_qartod_results ph_seawater_qartod_executed
           phsen_thermistor_temperature ph_light_measurements sea_water_practical_salinity
           reference_light_measurements
         comment: pH is a measurement of the concentration of hydrogen ions in a solution.
@@ -4314,31 +4368,35 @@ sources:
           The OOI pH algorithm was updated to use an L2 product (PRACSAL) from a nearby
           CTD instead of a calibration coefficient. This changed the data product
           type from L1 to L2.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PHWATER_L2
         long_name: pH
         precision: 4
         reference_designator: ph_seawater
         standard_name: sea_water_ph_reported_on_total_scale
         units: '1'
-      - ancillary_variables: thermistor_end
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: thermistor_end
         comment: Thermistor Temperature refers to the internal instrument temperature
           of the pH sensor, as measured by the thermistor (in volts). It is used to
           determine salinity and temperature dependent molar absorptivities in the
           seawater sample in order to make an accurate pH estimation.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: ABSTHRM_L1
         long_name: Thermistor Temperature at End of Measurement
         precision: 4
         reference_designator: phsen_thermistor_temperature
         units: V
-      - alternate_parameter_name: ctdpf_sbe43_sample-practical_salinity
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_sbe43_sample-practical_salinity
+        ancillary_variables: ctdpf_sbe43_sample-practical_salinity_qartod_results
+          ctdpf_sbe43_sample-practical_salinity_qartod_executed
         comment: Salinity is generally defined as the concentration of dissolved salt
           in a parcel of seawater. Practical Salinity is a more specific unitless
           quantity calculated from the conductivity of seawater and adjusted for temperature
           and pressure. It is approximately equivalent to Absolute Salinity (the mass
           fraction of dissolved salt in seawater) but they are not interchangeable.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRACSAL_L2
         instrument: RS01SBPS-SF01A-2A-CTDPFA102
         long_name: Practical Salinity
@@ -4347,7 +4405,8 @@ sources:
         standard_name: sea_water_practical_salinity
         stream: ctdpf_sbe43_sample
         units: '1'
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4585,45 +4644,49 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-3C-PARADA101-streamed-parad_sa_sample
-    description: Data produced by Stream Engine version 1.20.20 for RS01SBPS-SF01A-3C-PARADA101-streamed-parad_sa_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-3C-PARADA101-streamed-parad_sa_sample
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: par_counts_output_qartod_results par_counts_output_qartod_executed
+      - _FillValue: AAAAAITXl8E=
+        ancillary_variables: par_counts_output_qartod_results par_counts_output_qartod_executed
           par
         comment: Photosynthetically Active Radiation (PAR) is the measure of the density
           of photons per unit area that are in the spectral range of light (400-700
           nanometers) that primary producers use for photosynthesis.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: OPTPARW_L1
         long_name: Photosynthetically Active Radiation
         precision: 4
         reference_designator: par_counts_output
         standard_name: downwelling_photosynthetic_photon_flux_in_sea_water
         units: umol photons m-2 s-1
-      - comment: Photosynthetically Active Radiation (PAR) is the measure of the density
+      - _FillValue: AAAAAITXl8E=
+        comment: Photosynthetically Active Radiation (PAR) is the measure of the density
           of photons per unit area that are in the spectral range of light (400-700
           nanometers) that primary producers use for photosynthesis.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: OPTPARW_L1
         long_name: Measured Photosynthetically Active Radiation
         precision: 4
         reference_designator: par_measured
         standard_name: downwelling_photosynthetic_photon_flux_in_sea_water
         units: umol photons m-2 s-1
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4698,11 +4761,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-4A-NUTNRA101-streamed-nutnr_a_dark_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS01SBPS-SF01A-4A-NUTNRA101-streamed-nutnr_a_dark_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-4A-NUTNRA101-streamed-nutnr_a_dark_sample
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
@@ -4714,14 +4778,16 @@ sources:
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - comment: Dissolved Nitrate Concentration, uncorrected for temperature and
+      - _FillValue: AAAA4M8SY8E=
+        comment: Dissolved Nitrate Concentration, uncorrected for temperature and
           salinity effects.
         coordinates: time lat lon depth
         data_product_identifier: NITRDIS_L1
         long_name: Dissolved Nitrate Concentration
         reference_designator: nitrate_concentration
         units: umol L-1
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4744,11 +4810,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-4A-NUTNRA101-streamed-nutnr_a_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS01SBPS-SF01A-4A-NUTNRA101-streamed-nutnr_a_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-4A-NUTNRA101-streamed-nutnr_a_sample
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
@@ -4760,7 +4827,8 @@ sources:
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: nitrate_concentration_qartod_results nitrate_concentration_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: nitrate_concentration_qartod_results nitrate_concentration_qartod_executed
         comment: Dissolved Nitrate Concentration, uncorrected for temperature and
           salinity effects.
         coordinates: time lat lon depth
@@ -4768,7 +4836,8 @@ sources:
         long_name: Dissolved Nitrate Concentration
         reference_designator: nitrate_concentration
         units: umol L-1
-      - ancillary_variables: salinity_corrected_nitrate_qartod_results salinity_corrected_nitrate_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: salinity_corrected_nitrate_qartod_results salinity_corrected_nitrate_qartod_executed
           sea_water_temperature frame_type spectral_channels sea_water_practical_salinity
           nutnr_dark_value_used_for_fit
         comment: Temperature and salinity corrected dissolved nitrate concentration.
@@ -4777,7 +4846,8 @@ sources:
         long_name: Nitrate Concentration - Temp and Sal Corrected
         reference_designator: salinity_corrected_nitrate
         units: umol L-1
-      - alternate_parameter_name: ctdpf_sbe43_sample-practical_salinity
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_sbe43_sample-practical_salinity
         ancillary_variables: ctdpf_sbe43_sample-practical_salinity_qartod_results
           ctdpf_sbe43_sample-practical_salinity_qartod_executed
         comment: Salinity is generally defined as the concentration of dissolved salt
@@ -4794,7 +4864,8 @@ sources:
         standard_name: sea_water_practical_salinity
         stream: ctdpf_sbe43_sample
         units: '1'
-      - alternate_parameter_name: ctdpf_sbe43_sample-seawater_temperature
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_sbe43_sample-seawater_temperature
         ancillary_variables: ctdpf_sbe43_sample-seawater_temperature_qartod_results
           ctdpf_sbe43_sample-seawater_temperature_qartod_executed
         comment: Seawater temperature near the sensor.
@@ -4807,7 +4878,8 @@ sources:
         standard_name: sea_water_temperature
         stream: ctdpf_sbe43_sample
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4830,29 +4902,33 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-4B-VELPTD102-streamed-velpt_velocity_data
-    description: Data produced by Stream Engine version 1.20.20 for RS01SBPS-SF01A-4B-VELPTD102-streamed-velpt_velocity_data
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-4B-VELPTD102-streamed-velpt_velocity_data
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: velocity_beam1 time velocity_beam2
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: velpt_d_eastward_velocity_qartod_results velpt_d_eastward_velocity_qartod_executed
+          velocity_beam1 time velocity_beam2
         comment: Mean Point Seawater Velocity refers to the velocity (speed and direction)
           of a single "point" of water (in this case, a volume of several square meters)
           averaged over time-scales associated with surface gravity waves. This instrument
@@ -4860,14 +4936,16 @@ sources:
           reflected by particles suspended in the water. This data product is the
           eastward component of mean point seawater velocity in earth coordinates
           relative to true north (accounted for magnetic variation).
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPTMN-VLE_L1
         long_name: Eastward Mean Point Seawater Velocity
         precision: 3
         reference_designator: velpt_d_eastward_velocity
         standard_name: eastward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: velocity_beam1 time velocity_beam2
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: velpt_d_northward_velocity_qartod_results velpt_d_northward_velocity_qartod_executed
+          velocity_beam1 time velocity_beam2
         comment: Mean Point Seawater Velocity refers to the velocity (speed and direction)
           of a single "point" of water (in this case, a volume of several square meters)
           averaged over time-scales associated with surface gravity waves. This instrument
@@ -4875,21 +4953,23 @@ sources:
           reflected by particles suspended in the water. This data product is the
           northward component of mean point seawater velocity in earth coordinates
           relative to true north (accounted for magnetic variation).
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPTMN-VLN_L1
         long_name: Northward Mean Point Seawater Velocity
         precision: 3
         reference_designator: velpt_d_northward_velocity
         standard_name: northward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: velocity_beam3
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: velpt_d_upward_velocity_qartod_results velpt_d_upward_velocity_qartod_executed
+          velocity_beam3
         comment: Mean Point Seawater Velocity refers to the velocity (speed and direction)
           of a single "point" of water (in this case, a volume of several square meters)
           averaged over time-scales associated with surface gravity waves. This instrument
           estimates water velocity by measuring the Doppler shift of acoustic signals
           reflected by particles suspended in the water. This data product is the
           upward component of mean point seawater velocity.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPTMN-VLU_L1
         long_name: Upward Mean Point Seawater Velocity
         precision: 3
@@ -4913,23 +4993,25 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SBPS-SF01A-4F-PCO2WA101-streamed-pco2w_a_sami_data_record
-    description: Data produced by Stream Engine version 1.20.20 for RS01SBPS-SF01A-4F-PCO2WA101-streamed-pco2w_a_sami_data_record
+    description: Data produced by Stream Engine version 1.20.23 for RS01SBPS-SF01A-4F-PCO2WA101-streamed-pco2w_a_sami_data_record
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: pco2_seawater_qartod_results pco2_seawater_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: pco2_seawater_qartod_results pco2_seawater_qartod_executed
           pco2w_a_absorbance_blank_434 pco2w_thermistor_temperature light_measurements
           record_type pco2w_a_absorbance_blank_620
         comment: 'Partial Pressure of CO2 in Seawater provides a measure of the amount
@@ -4941,23 +5023,25 @@ sources:
           parameterfunctionmap are deprecated: "ea434", "eb434", "ea620", "eb620".
           Those arguments are still present in the function declaration, but they
           are completely unused and can be supplied with an arbitrary fill value.'
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PCO2WAT_L1
         long_name: pCO2 Seawater
         precision: 4
         reference_designator: pco2_seawater
         standard_name: partial_pressure_of_carbon_dioxide_in_sea_water
         units: uatm
-      - ancillary_variables: thermistor_raw
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: thermistor_raw
         comment: This is the Thermistor Temperature measurement, used to calculate
           the L1 PCO2WAT Partial Pressure of CO2 in Seawater data product.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: CO2THRM_L1
         long_name: Thermistor Temperature
         precision: 4
         reference_designator: pco2w_thermistor_temperature
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -4980,11 +5064,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SLBS-LJ01A-05-HPIESA101-streamed-echo_sounding
-    description: Data produced by Stream Engine version 1.20.22 for RS01SLBS-LJ01A-05-HPIESA101-streamed-echo_sounding
+    description: Data produced by Stream Engine version 1.20.23 for RS01SLBS-LJ01A-05-HPIESA101-streamed-echo_sounding
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: hpies_pressure_L1_qartod_results hpies_pressure_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_pressure_L1_qartod_results hpies_pressure_L1_qartod_executed
           hpies_pressure
         comment: Seafloor Pressure is a measurement of the force on the seafloor exerted
           by the weight of the overlying seawater column plus the weight of the atmosphere
@@ -4995,7 +5080,8 @@ sources:
         precision: 3
         reference_designator: hpies_pressure_L1
         units: dbar
-      - ancillary_variables: hpies_travel_time1_L1_qartod_results hpies_travel_time1_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time1_L1_qartod_results hpies_travel_time1_L1_qartod_executed
           hpies_travel_time1
         comment: 1st Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -5004,7 +5090,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time1_L1
         units: seconds
-      - ancillary_variables: hpies_travel_time2_L1_qartod_results hpies_travel_time2_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time2_L1_qartod_results hpies_travel_time2_L1_qartod_executed
           hpies_travel_time2
         comment: 2nd Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -5013,7 +5100,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time2_L1
         units: seconds
-      - ancillary_variables: hpies_travel_time3_L1_qartod_results hpies_travel_time3_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time3_L1_qartod_results hpies_travel_time3_L1_qartod_executed
           hpies_travel_time3
         comment: 3rd Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -5022,7 +5110,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time3_L1
         units: seconds
-      - ancillary_variables: hpies_travel_time4_L1_qartod_results hpies_travel_time4_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time4_L1_qartod_results hpies_travel_time4_L1_qartod_executed
           hpies_travel_time4
         comment: 4th Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -5031,7 +5120,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time4_L1
         units: seconds
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5054,11 +5144,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SLBS-LJ01A-05-HPIESA101-streamed-horizontal_electric_field
-    description: Data produced by Stream Engine version 1.20.22 for RS01SLBS-LJ01A-05-HPIESA101-streamed-horizontal_electric_field
+    description: Data produced by Stream Engine version 1.20.23 for RS01SLBS-LJ01A-05-HPIESA101-streamed-horizontal_electric_field
     driver: zarr
     metadata:
       data_products:
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5081,11 +5172,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SLBS-LJ01A-05-HPIESA101-streamed-hpies_data_header
-    description: Data produced by Stream Engine version 1.20.22 for RS01SLBS-LJ01A-05-HPIESA101-streamed-hpies_data_header
+    description: Data produced by Stream Engine version 1.20.23 for RS01SLBS-LJ01A-05-HPIESA101-streamed-hpies_data_header
     driver: zarr
     metadata:
       data_products:
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5437,11 +5529,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SLBS-MJ01A-06-PRESTA101-streamed-prest_real_time
-    description: Data produced by Stream Engine version 1.20.22 for RS01SLBS-MJ01A-06-PRESTA101-streamed-prest_real_time
+    description: Data produced by Stream Engine version 1.20.23 for RS01SLBS-MJ01A-06-PRESTA101-streamed-prest_real_time
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: seafloor_pressure_qartod_results seafloor_pressure_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: seafloor_pressure_qartod_results seafloor_pressure_qartod_executed
           absolute_pressure
         comment: Seafloor Pressure is a measurement of the force on the seafloor exerted
           by the weight of the overlying seawater column plus the weight of the atmosphere
@@ -5453,7 +5546,8 @@ sources:
         reference_designator: seafloor_pressure
         standard_name: sea_water_pressure_at_sea_floor
         units: dbar
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5476,11 +5570,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SLBS-MJ01A-12-VEL3DB101-streamed-vel3d_b_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS01SLBS-MJ01A-12-VEL3DB101-streamed-vel3d_b_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SLBS-MJ01A-12-VEL3DB101-streamed-vel3d_b_sample
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: eastward_turbulent_velocity_qartod_results eastward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: eastward_turbulent_velocity_qartod_results eastward_turbulent_velocity_qartod_executed
           turbulent_velocity_east driver_timestamp turbulent_velocity_north
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -5496,7 +5591,8 @@ sources:
         reference_designator: eastward_turbulent_velocity
         standard_name: eastward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: northward_turbulent_velocity_qartod_results northward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: northward_turbulent_velocity_qartod_results northward_turbulent_velocity_qartod_executed
           turbulent_velocity_east driver_timestamp turbulent_velocity_north
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -5512,13 +5608,15 @@ sources:
         reference_designator: northward_turbulent_velocity
         standard_name: northward_sea_water_velocity
         units: m s-1
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: upward_turbulent_velocity_qartod_results upward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: upward_turbulent_velocity_qartod_results upward_turbulent_velocity_qartod_executed
           turbulent_velocity_up
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -5551,11 +5649,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SUM1-LJ01B-09-PRESTB102-streamed-prest_real_time
-    description: Data produced by Stream Engine version 1.20.22 for RS01SUM1-LJ01B-09-PRESTB102-streamed-prest_real_time
+    description: Data produced by Stream Engine version 1.20.23 for RS01SUM1-LJ01B-09-PRESTB102-streamed-prest_real_time
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: seafloor_pressure_qartod_results seafloor_pressure_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: seafloor_pressure_qartod_results seafloor_pressure_qartod_executed
           absolute_pressure
         comment: Seafloor Pressure is a measurement of the force on the seafloor exerted
           by the weight of the overlying seawater column plus the weight of the atmosphere
@@ -5567,7 +5666,8 @@ sources:
         reference_designator: seafloor_pressure
         standard_name: sea_water_pressure_at_sea_floor
         units: dbar
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5590,11 +5690,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS01SUM1-LJ01B-12-VEL3DB104-streamed-vel3d_b_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS01SUM1-LJ01B-12-VEL3DB104-streamed-vel3d_b_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS01SUM1-LJ01B-12-VEL3DB104-streamed-vel3d_b_sample
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: eastward_turbulent_velocity_qartod_results eastward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: eastward_turbulent_velocity_qartod_results eastward_turbulent_velocity_qartod_executed
           turbulent_velocity_east driver_timestamp turbulent_velocity_north
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -5610,7 +5711,8 @@ sources:
         reference_designator: eastward_turbulent_velocity
         standard_name: eastward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: northward_turbulent_velocity_qartod_results northward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: northward_turbulent_velocity_qartod_results northward_turbulent_velocity_qartod_executed
           turbulent_velocity_east driver_timestamp turbulent_velocity_north
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -5626,13 +5728,15 @@ sources:
         reference_designator: northward_turbulent_velocity
         standard_name: northward_sea_water_velocity
         units: m s-1
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: upward_turbulent_velocity_qartod_results upward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: upward_turbulent_velocity_qartod_results upward_turbulent_velocity_qartod_executed
           turbulent_velocity_up
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -5781,11 +5885,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03ASHS-MJ03B-07-TMPSFA301-streamed-tmpsf_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS03ASHS-MJ03B-07-TMPSFA301-streamed-tmpsf_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS03ASHS-MJ03B-07-TMPSFA301-streamed-tmpsf_sample
     driver: zarr
     metadata:
       data_products:
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5808,11 +5913,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03ASHS-MJ03B-09-BOTPTA304-streamed-botpt_nano_sample_15sec
-    description: Data produced by Stream Engine version 1.20.22 for RS03ASHS-MJ03B-09-BOTPTA304-streamed-botpt_nano_sample_15sec
+    description: Data produced by Stream Engine version 1.20.23 for RS03ASHS-MJ03B-09-BOTPTA304-streamed-botpt_nano_sample_15sec
     driver: zarr
     metadata:
       data_products:
-      - comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
+      - _FillValue: AAAA4M8SY8E=
+        comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
           (i.e., "breathing") of the seafloor. These data are calculated using Nano-resolution
           Bottom Pressure. This data product utilizes the 15-second Mean Seafloor
           Depth Detided and calculates a mean for each data point over a 10 minute
@@ -5824,7 +5930,8 @@ sources:
         precision: 4
         reference_designator: botsflu_10minrate
         units: cm hr-1
-      - comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
+      - _FillValue: AAAA4M8SY8E=
+        comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
           (i.e., "breathing") of the seafloor. These data are calculated using Nano-resolution
           Bottom Pressure. This data product is the instantaneous rate of depth change
           derived from the 15-sec Mean Seafloor Depth Detided using a backward-looking
@@ -5835,7 +5942,8 @@ sources:
         precision: 4
         reference_designator: botsflu_5minrate
         units: cm min-1
-      - comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
+      - _FillValue: AAAA4M8SY8E=
+        comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
           (i.e., "breathing") of the seafloor. These data are calculated using Nano-resolution
           Bottom Pressure. This data product is derived by conversion of the 15-second
           mean seafloor pressure and removal of the tidal signal predicted for the
@@ -5846,7 +5954,8 @@ sources:
         precision: 4
         reference_designator: botsflu_meandepth
         units: m
-      - comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
+      - _FillValue: AAAA4M8SY8E=
+        comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
           (i.e., "breathing") of the seafloor. These data are calculated using Nano-resolution
           Bottom Pressure. This data product is 15-second mean seafloor pressure.
         coordinates: time lat lon
@@ -5855,7 +5964,8 @@ sources:
         precision: 4
         reference_designator: botsflu_meanpres
         units: psi
-      - comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
+      - _FillValue: AAAA4M8SY8E=
+        comment: Seafloor Uplift and Deflation is a measure of the inflation and deflation
           (i.e., "breathing") of the seafloor. These data are calculated using Nano-resolution
           Bottom Pressure. This data product is the tide calculated at 15-second time
           intervals for the location of each BOTPT instrument using tide-prediction
@@ -5866,7 +5976,8 @@ sources:
         precision: 4
         reference_designator: botsflu_predtide
         units: m
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -5889,11 +6000,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03ASHS-MJ03B-10-CTDPFB304-streamed-ctdpf_optode_sample
-    description: Data produced by Stream Engine version 1.20.22 for RS03ASHS-MJ03B-10-CTDPFB304-streamed-ctdpf_optode_sample
+    description: Data produced by Stream Engine version 1.20.23 for RS03ASHS-MJ03B-10-CTDPFB304-streamed-ctdpf_optode_sample
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: oxygen
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: oxygen
         comment: Dissolved Oxygen (DO) concentration from the Stable Response DO Instrument
           is a measure of the concentration of gaseous oxygen mixed in seawater. This
           instrument is connected through a CTD. This data product is corrected internally
@@ -5905,7 +6017,8 @@ sources:
         reference_designator: ctd_tc_oxygen
         standard_name: mole_concentration_of_dissolved_molecular_oxygen_in_sea_water
         units: umol L-1
-      - ancillary_variables: ctd_tc_oxygen sea_water_practical_salinity sea_water_pressure
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: ctd_tc_oxygen sea_water_practical_salinity sea_water_pressure
           sea_water_temperature
         comment: Dissolved Oxygen (DO) concentration from the Stable Response DO Instrument
           is a measure of the concentration of gaseous oxygen mixed in seawater. This
@@ -5917,7 +6030,8 @@ sources:
         reference_designator: dissolved_oxygen
         standard_name: moles_of_oxygen_per_unit_mass_in_sea_water
         units: umol kg-1
-      - alternate_parameter_name: density
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: density
         ancillary_variables: sea_water_pressure sea_water_practical_salinity sea_water_temperature
         comment: Seawater Density is defined as mass per unit volume and is calculated
           from the conductivity, temperature and depth of a seawater sample using
@@ -5929,7 +6043,8 @@ sources:
         reference_designator: sea_water_density
         standard_name: sea_water_density
         units: kg m-3
-      - alternate_parameter_name: seawater_conductivity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_conductivity
         ancillary_variables: seawater_conductivity_qartod_results seawater_conductivity_qartod_executed
           sea_water_pressure sea_water_temperature conductivity
         comment: Seawater conductivity refers to the ability of seawater to conduct
@@ -5943,7 +6058,8 @@ sources:
         reference_designator: sea_water_electrical_conductivity
         standard_name: sea_water_electrical_conductivity
         units: S m-1
-      - alternate_parameter_name: practical_salinity
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: practical_salinity
         ancillary_variables: practical_salinity_qartod_results practical_salinity_qartod_executed
           sea_water_pressure sea_water_electrical_conductivity sea_water_temperature
         comment: Salinity is generally defined as the concentration of dissolved salt
@@ -5958,7 +6074,8 @@ sources:
         reference_designator: sea_water_practical_salinity
         standard_name: sea_water_practical_salinity
         units: '1'
-      - alternate_parameter_name: seawater_pressure
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_pressure
         ancillary_variables: seawater_pressure_qartod_results seawater_pressure_qartod_executed
           pressure pressure_temp
         comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
@@ -5973,7 +6090,8 @@ sources:
         reference_designator: sea_water_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - alternate_parameter_name: seawater_temperature
+      - _FillValue: AAAA4M8SY8E=
+        alternate_parameter_name: seawater_temperature
         ancillary_variables: seawater_temperature_qartod_results seawater_temperature_qartod_executed
           temperature
         comment: Seawater temperature near the sensor.
@@ -5984,7 +6102,8 @@ sources:
         reference_designator: sea_water_temperature
         standard_name: sea_water_temperature
         units: degrees_Celsius
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -6007,11 +6126,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXBS-LJ03A-05-HPIESA301-streamed-echo_sounding
-    description: Data produced by Stream Engine version 1.20.20 for RS03AXBS-LJ03A-05-HPIESA301-streamed-echo_sounding
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXBS-LJ03A-05-HPIESA301-streamed-echo_sounding
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: hpies_pressure_L1_qartod_results hpies_pressure_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_pressure_L1_qartod_results hpies_pressure_L1_qartod_executed
           hpies_pressure
         comment: Seafloor Pressure is a measurement of the force on the seafloor exerted
           by the weight of the overlying seawater column plus the weight of the atmosphere
@@ -6022,7 +6142,8 @@ sources:
         precision: 3
         reference_designator: hpies_pressure_L1
         units: dbar
-      - ancillary_variables: hpies_travel_time1_L1_qartod_results hpies_travel_time1_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time1_L1_qartod_results hpies_travel_time1_L1_qartod_executed
           hpies_travel_time1
         comment: 1st Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -6031,7 +6152,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time1_L1
         units: seconds
-      - ancillary_variables: hpies_travel_time2_L1_qartod_results hpies_travel_time2_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time2_L1_qartod_results hpies_travel_time2_L1_qartod_executed
           hpies_travel_time2
         comment: 2nd Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -6040,7 +6162,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time2_L1
         units: seconds
-      - ancillary_variables: hpies_travel_time3_L1_qartod_results hpies_travel_time3_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time3_L1_qartod_results hpies_travel_time3_L1_qartod_executed
           hpies_travel_time3
         comment: 3rd Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -6049,7 +6172,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time3_L1
         units: seconds
-      - ancillary_variables: hpies_travel_time4_L1_qartod_results hpies_travel_time4_L1_qartod_executed
+      - _FillValue: AAAAAPBp+MA=
+        ancillary_variables: hpies_travel_time4_L1_qartod_results hpies_travel_time4_L1_qartod_executed
           hpies_travel_time4
         comment: 4th Round-trip acoustic travel time (RATT) in Seconds.
         coordinates: time lat lon
@@ -6058,7 +6182,8 @@ sources:
         precision: 5
         reference_designator: hpies_travel_time4_L1
         units: seconds
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -6081,11 +6206,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXBS-LJ03A-05-HPIESA301-streamed-horizontal_electric_field
-    description: Data produced by Stream Engine version 1.20.20 for RS03AXBS-LJ03A-05-HPIESA301-streamed-horizontal_electric_field
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXBS-LJ03A-05-HPIESA301-streamed-horizontal_electric_field
     driver: zarr
     metadata:
       data_products:
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -6108,11 +6234,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXBS-LJ03A-05-HPIESA301-streamed-hpies_data_header
-    description: Data produced by Stream Engine version 1.20.20 for RS03AXBS-LJ03A-05-HPIESA301-streamed-hpies_data_header
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXBS-LJ03A-05-HPIESA301-streamed-hpies_data_header
     driver: zarr
     metadata:
       data_products:
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -6464,11 +6591,12 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXBS-MJ03A-06-PRESTA301-streamed-prest_real_time
-    description: Data produced by Stream Engine version 1.20.22 for RS03AXBS-MJ03A-06-PRESTA301-streamed-prest_real_time
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXBS-MJ03A-06-PRESTA301-streamed-prest_real_time
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: seafloor_pressure_qartod_results seafloor_pressure_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: seafloor_pressure_qartod_results seafloor_pressure_qartod_executed
           absolute_pressure
         comment: Seafloor Pressure is a measurement of the force on the seafloor exerted
           by the weight of the overlying seawater column plus the weight of the atmosphere
@@ -6480,7 +6608,8 @@ sources:
         reference_designator: seafloor_pressure
         standard_name: sea_water_pressure_at_sea_floor
         units: dbar
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
@@ -7251,40 +7380,44 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXPS-PC03A-06-VADCPB301-streamed-vadcp_b_velocity_beam5
-    description: Data produced by Stream Engine version 1.20.22 for RS03AXPS-PC03A-06-VADCPB301-streamed-vadcp_b_velocity_beam5
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXPS-PC03A-06-VADCPB301-streamed-vadcp_b_velocity_beam5
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: adcp_pressure
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: adcp_pressure
         comment: Depth (m) calculated from pressure (dbar) and latitude.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: DPTHPRS_L1
         long_name: Depth calculated from pressure
         precision: 3
         reference_designator: depth_from_dbar
         standard_name: depth
         units: m
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: depth_from_dbar cell_position
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: depth_from_dbar cell_position
         comment: Bin Depths
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: BINDPTH_L1
         long_name: Bin Depths
         precision: 3
@@ -7438,23 +7571,25 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXPS-PC03A-4B-PHSENA302-streamed-phsen_data_record
-    description: Data produced by Stream Engine version 1.20.22 for RS03AXPS-PC03A-4B-PHSENA302-streamed-phsen_data_record
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXPS-PC03A-4B-PHSENA302-streamed-phsen_data_record
     driver: zarr
     metadata:
       data_products:
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - ancillary_variables: ph_seawater_qartod_results ph_seawater_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: ph_seawater_qartod_results ph_seawater_qartod_executed
           phsen_thermistor_temperature ph_light_measurements sea_water_practical_salinity
           reference_light_measurements
         comment: pH is a measurement of the concentration of hydrogen ions in a solution.
@@ -7462,31 +7597,35 @@ sources:
           The OOI pH algorithm was updated to use an L2 product (PRACSAL) from a nearby
           CTD instead of a calibration coefficient. This changed the data product
           type from L1 to L2.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PHWATER_L2
         long_name: pH
         precision: 4
         reference_designator: ph_seawater
         standard_name: sea_water_ph_reported_on_total_scale
         units: '1'
-      - ancillary_variables: thermistor_end
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: thermistor_end
         comment: Thermistor Temperature refers to the internal instrument temperature
           of the pH sensor, as measured by the thermistor (in volts). It is used to
           determine salinity and temperature dependent molar absorptivities in the
           seawater sample in order to make an accurate pH estimation.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: ABSTHRM_L1
         long_name: Thermistor Temperature at End of Measurement
         precision: 4
         reference_designator: phsen_thermistor_temperature
         units: V
-      - alternate_parameter_name: ctdpf_optode_sample-practical_salinity
+      - _FillValue: AAAAAAAA+H8=
+        alternate_parameter_name: ctdpf_optode_sample-practical_salinity
+        ancillary_variables: ctdpf_optode_sample-practical_salinity_qartod_results
+          ctdpf_optode_sample-practical_salinity_qartod_executed
         comment: Salinity is generally defined as the concentration of dissolved salt
           in a parcel of seawater. Practical Salinity is a more specific unitless
           quantity calculated from the conductivity of seawater and adjusted for temperature
           and pressure. It is approximately equivalent to Absolute Salinity (the mass
           fraction of dissolved salt in seawater) but they are not interchangeable.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRACSAL_L2
         instrument: RS03AXPS-PC03A-4A-CTDPFA303
         long_name: Practical Salinity
@@ -7495,7 +7634,8 @@ sources:
         standard_name: sea_water_practical_salinity
         stream: ctdpf_optode_sample
         units: '1'
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
