@@ -1,7 +1,7 @@
 description: OOI Data Intake Catalog. This effort is part of the University of Washington,
   Regional Cabled Array Value Add Project.
 metadata:
-  last_updated: '2026-12-27T17:16:45.479788'
+  last_updated: '2026-12-28T21:23:35.553536'
   owner: University of Washington, Regional Cabled Array
   version: 0.1.0
 name: OOI Data Streams Catalog
@@ -975,17 +975,19 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/CE04OSBP-LJ01C-07-VEL3DC107-streamed-vel3d_cd_velocity_data
-    description: Data produced by Stream Engine version 1.20.22 for CE04OSBP-LJ01C-07-VEL3DC107-streamed-vel3d_cd_velocity_data
+    description: Data produced by Stream Engine version 1.20.23 for CE04OSBP-LJ01C-07-VEL3DC107-streamed-vel3d_cd_velocity_data
     driver: zarr
     metadata:
       data_products:
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: vel3d_c_eastward_turbulent_velocity_qartod_results vel3d_c_eastward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: vel3d_c_eastward_turbulent_velocity_qartod_results vel3d_c_eastward_turbulent_velocity_qartod_executed
           status_code turbulent_velocity_north turbulent_velocity_east driver_timestamp
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -1001,7 +1003,8 @@ sources:
         reference_designator: vel3d_c_eastward_turbulent_velocity
         standard_name: eastward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: vel3d_c_northward_turbulent_velocity_qartod_results vel3d_c_northward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: vel3d_c_northward_turbulent_velocity_qartod_results vel3d_c_northward_turbulent_velocity_qartod_executed
           status_code turbulent_velocity_north turbulent_velocity_east driver_timestamp
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
@@ -1017,7 +1020,8 @@ sources:
         reference_designator: vel3d_c_northward_turbulent_velocity
         standard_name: northward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: vel3d_c_upward_turbulent_velocity_qartod_results vel3d_c_upward_turbulent_velocity_qartod_executed
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: vel3d_c_upward_turbulent_velocity_qartod_results vel3d_c_upward_turbulent_velocity_qartod_executed
           status_code turbulent_velocity_vertical
         comment: Turbulent Point Water Velocity is the measurement of current velocity,
           which can be used to derive turbulence data. Current velocity is measured
