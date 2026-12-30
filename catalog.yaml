@@ -1,7 +1,7 @@
 description: OOI Data Intake Catalog. This effort is part of the University of Washington,
   Regional Cabled Array Value Add Project.
 metadata:
-  last_updated: '2026-12-29T18:35:46.801763'
+  last_updated: '2026-12-30T18:18:32.859281'
   owner: University of Washington, Regional Cabled Array
   version: 0.1.0
 name: OOI Data Streams Catalog
@@ -7411,90 +7411,100 @@ sources:
       storage_options:
         anon: true
       urlpath: s3://ooi-data/RS03AXPS-PC03A-06-VADCPB301-streamed-vadcp_b_velocity_beam
-    description: Data produced by Stream Engine version 1.20.22 for RS03AXPS-PC03A-06-VADCPB301-streamed-vadcp_b_velocity_beam
+    description: Data produced by Stream Engine version 1.20.23 for RS03AXPS-PC03A-06-VADCPB301-streamed-vadcp_b_velocity_beam
     driver: zarr
     metadata:
       data_products:
-      - ancillary_variables: adcp_pressure
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: adcp_pressure
         comment: Depth (m) calculated from pressure (dbar) and latitude.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: DPTHPRS_L1
         long_name: Depth calculated from pressure
         precision: 3
         reference_designator: depth_from_dbar
         standard_name: depth
         units: m
-      - comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
+      - _FillValue: AAAAAAAA+H8=
+        comment: Seawater Pressure refers to the pressure exerted on a sensor in situ
           by the weight of the column of seawater above it. It is calculated by subtracting
           one standard atmosphere from the absolute pressure at the sensor to remove
           the weight of the atmosphere on top of the water column. The pressure at
           a sensor in situ provides a metric of the depth of that sensor.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: PRESWAT_L1
         long_name: Seawater Pressure
         precision: 3
         reference_designator: int_ctd_pressure
         standard_name: sea_water_pressure
         units: dbar
-      - axis: T
+      - _FillValue: AAAAAAAA+H8=
+        axis: T
         calendar: gregorian
         long_name: time
         reference_designator: time
         standard_name: time
         units: seconds since 1900-01-01 0:0:0
-      - ancillary_variables: heading velocity_beam3 velocity_beam4 pitch correlation_beam4
-          correlation_beam2 velocity_beam1 velocity_beam2 correlation_beam1 port_timestamp
-          roll correlation_beam3
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: vadcp_b_beam_eastward_qartod_results vadcp_b_beam_eastward_qartod_executed
+          heading velocity_beam3 velocity_beam4 pitch correlation_beam4 roll correlation_beam2
+          velocity_beam1 velocity_beam2 correlation_beam1 port_timestamp correlation_beam3
         comment: A Velocity Profile includes water velocity (speed & direction) throughout
           the depth range of an ADCP sensor. This instance is the eastward seawater
           velocity component for which magnetic variation is accounted.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPROF-VLE_L1
         long_name: Eastward Turbulent Seawater Velocity
         precision: 4
         reference_designator: vadcp_b_beam_eastward
         standard_name: eastward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: heading velocity_beam3 velocity_beam4 pitch correlation_beam4
-          correlation_beam2 velocity_beam1 velocity_beam2 correlation_beam1 port_timestamp
-          roll correlation_beam3
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: vadcp_b_beam_northward_qartod_results vadcp_b_beam_northward_qartod_executed
+          heading velocity_beam3 velocity_beam4 pitch correlation_beam4 roll correlation_beam2
+          velocity_beam1 velocity_beam2 correlation_beam1 port_timestamp correlation_beam3
         comment: A Velocity Profile includes water velocity (speed & direction) throughout
           the depth range of an ADCP sensor. This instance is the northward seawater
           velocity component for which magnetic variation is accounted.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPROF-VLN_L1
         long_name: Northward Turbulent Seawater Velocity
         precision: 4
         reference_designator: vadcp_b_beam_northward
         standard_name: northward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: heading velocity_beam3 velocity_beam4 pitch correlation_beam4
-          correlation_beam2 velocity_beam1 velocity_beam2 correlation_beam1 roll correlation_beam3
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: heading velocity_beam3 velocity_beam4 pitch correlation_beam4
+          roll correlation_beam2 velocity_beam1 velocity_beam2 correlation_beam1 correlation_beam3
         comment: A Velocity Profile includes water velocity (speed & direction) throughout
           the depth range of an ADCP sensor. This instance is the estimated upward
           seawater velocity component.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPROF-VLU_L1
         long_name: Upward Turbulent Seawater Velocity - Estimated
         precision: 4
         reference_designator: vadcp_b_beam_vertical_est
         standard_name: upward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: pitch heading velocity_beam3 velocity_beam4 correlation_beam4
-          correlation_beam2 velocity_beam1 velocity_beam2 correlation_beam1 roll correlation_beam3
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: vadcp_b_beam_vertical_true_qartod_results vadcp_b_beam_vertical_true_qartod_executed
+          pitch heading velocity_beam3 velocity_beam4 velocity_beam5 correlation_beam4
+          correlation_beam5 correlation_beam2 velocity_beam1 velocity_beam2 correlation_beam1
+          roll correlation_beam3
         comment: A Velocity Profile includes water velocity (speed & direction) throughout
           the depth range of an ADCP sensor. This instance is the true upward seawater
           velocity component.
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: VELPROF-VLU_L1
         long_name: Upward Turbulent Seawater Velocity - True
         precision: 4
         reference_designator: vadcp_b_beam_vertical_true
         standard_name: upward_sea_water_velocity
         units: m s-1
-      - ancillary_variables: depth_from_dbar cell_position
+      - _FillValue: AAAA4M8SY8E=
+        ancillary_variables: depth_from_dbar cell_position
         comment: Bin Depths
-        coordinates: lat depth lon time
+        coordinates: time lat lon depth
         data_product_identifier: BINDPTH_L1
         long_name: Bin Depths
         precision: 3
